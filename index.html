@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Dicionário Profissional Koti - Ekoti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 24px 18px;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* cabeçalho principal */
+        .main-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .main-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #1e5f2e, #2c7a3e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            padding: 0 12px;
+        }
+
+        .subtitle {
+            color: #2c3e50;
+            font-weight: 500;
+            margin-top: 8px;
+            font-size: 1rem;
+            border-bottom: 1px solid #cbd5e1;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        /* painel de estatísticas */
+        .stats-bar {
+            background: white;
+            border-radius: 28px;
+            padding: 10px 20px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stats-bar span {
+            font-weight: 600;
+            color: #0f3b1f;
+            background: #eaf7e6;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-icon {
+            background: #f1f5f9;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            color: #1e4620;
+        }
+
+        .btn-icon:hover {
+            background: #cbd5e1;
+            transform: translateY(-1px);
+        }
+
+        /* abas */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 60px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 6px;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            background: transparent;
+            color: #2d3e50;
+            transition: 0.2s;
+        }
+
+        .tab.active {
+            background: #2c7a3e;
+            color: white;
+            box-shadow: 0 4px 8px rgba(44,122,62,0.3);
+        }
+
+        /* cards e formulários */
+        .card-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 28px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+            margin-bottom: 26px;
+            transition: all 0.2s;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0 16px 0;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: inherit;
+            background: #fefefe;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2c7a3e;
+            box-shadow: 0 0 0 3px rgba(44,122,62,0.2);
+        }
+
+        button {
+            background: #2c7a3e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: auto;
+            min-width: 140px;
+        }
+
+        button:hover {
+            background: #1e5f2e;
+            transform: scale(0.97);
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .result-item {
+            background: #f8fafc;
+            padding: 16px 18px;
+            margin: 12px 0;
+            border-radius: 24px;
+            border-left: 6px solid #2c7a3e;
+            transition: 0.1s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .result-word {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a4d2a;
+        }
+
+        .result-trans {
+            font-size: 1rem;
+            color: #334155;
+            margin-top: 5px;
+        }
+
+        .result-example {
+            font-size: 0.85rem;
+            color: #4b5563;
+            background: #eef2ff;
+            padding: 8px 12px;
+            border-radius: 18px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .entry-actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .edit-btn, .delete-btn {
+            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #fbbf24;
+            color: #2c2412;
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .alert-success {
+            color: #166534;
+            background: #dcfce7;
+            border-radius: 40px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .alert-error {
+            color: #b91c1c;
+            background: #fee2e2;
+            border-radius: 40px;
+            padding: 10px;
+        }
+
+        hr {
+            margin: 20px 0;
+            border-color: #e2e8f0;
+        }
+
+        .info-badge {
+            font-size: 0.8rem;
+            background: #f1f5f9;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="main-header">
+        <h1>📖 Dicionário Koti (Ekoti)</h1>
+        <p class="subtitle">🇲🇿 Língua do Arquipélago das Ilhas Primeiras - Moçambique</p>
+    </div>
+
+    <div class="stats-bar">
+        <span>📚 Entradas: <strong id="totalEntries">0</strong></span>
+        <div class="action-buttons">
+            <button class="btn-icon" id="exportJsonBtn">📎 Exportar JSON</button>
+            <button class="btn-icon" id="importTriggerBtn">📂 Importar Dados</button>
+            <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" data-tab="0">🔍 Busca Koti ⇄ Português</div>
+        <div class="tab" data-tab="1">🔄 Busca Inversa (Português)</div>
+        <div class="tab" data-tab="2">➕ Adicionar / Editar Palavra</div>
+        <div class="tab" data-tab="3">📋 Gestão & Listagem</div>
+    </div>
+
+    <!-- TAB 0 - Busca normal -->
+    <div id="tab0Panel" class="card-panel">
+        <input type="text" id="searchNormalInput" placeholder="🔎 Pesquise em Koti ou Português... (ex: águia, khumi, peixe)">
+        <div id="normalResultsContainer"></div>
+    </div>
+
+    <!-- TAB 1 - Busca inversa -->
+    <div id="tab1Panel" class="card-panel" style="display: none;">
+        <input type="text" id="searchInverseInput" placeholder="🔎 Escreva em PORTUGUÊS... (ex: amor, pássaro, água)">
+        <div id="inverseResultsContainer"></div>
+    </div>
+
+    <!-- TAB 2 - Adicionar / Editar -->
+    <div id="tab2Panel" class="card-panel" style="display: none;">
+        <h3 style="margin-bottom: 14px;">➕ Nova palavra ou editar existente</h3>
+        <input type="text" id="editKoti" placeholder="Palavra em Koti * (ex: epwiri)">
+        <input type="text" id="editPort" placeholder="Tradução em Português *">
+        <textarea id="editExample" rows="2" placeholder="Exemplo prático (opcional) - Frase em Koti ou português"></textarea>
+        <div class="flex-buttons">
+            <button id="saveWordBtn">💾 Salvar / Atualizar</button>
+            <button id="clearFormBtn" style="background:#6c757d;">🧹 Limpar formulário</button>
+        </div>
+        <div id="formMessage" style="margin-top: 18px;"></div>
+        <hr>
+        <div class="info-badge">💡 Dica: para editar, pesquise na aba "Busca" e clique em ✏️ Editar, ou insira a palavra e sobrescreva.</div>
+    </div>
+
+    <!-- TAB 3 - Gestão completa (listar, editar rápido, remover) -->
+    <div id="tab3Panel" class="card-panel" style="display: none;">
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            <input type="text" id="adminSearch" placeholder="Filtrar palavras..." style="flex:2;">
+            <button id="clearFilterBtn" style="background:#475569; width: auto;">Limpar filtro</button>
+        </div>
+        <div id="adminListContainer" style="max-height: 500px; overflow-y: auto;"></div>
+        <p class="info-badge" style="margin-top: 12px;">✨ Clique em ✏️ Editar para carregar os dados na aba de edição | ❌ Remover permanentemente.</p>
+    </div>
+</div>
+
+<script>
+    // ---------- DICIONÁRIO BASE + PALAVRAS NOVAS (mesclagem sem duplicatas) ----------
+    let dictionary = JSON.parse(localStorage.getItem('dicionario_koti_pro')) || {};
+
+    const baseWords = {"chumpwi":"nectarínea" , "enona":"garça" , "eriiriwe":"pato coral" , "eziizi":"mocho, coruja" , "jankhinttu":"cardeal" , "jiirikhu":"xirico" , "jiwa":"pombo" , "jurunjuru":"pica peixe" , "kavula":"rola pequena" , "khaka":"galinha do mato" , "kholonko":"cegonha, flamenga" , "khwaali":"perdiz" , "khwaazi":"águia pescador" , "khweeyi":"papagaio" , "lihewe":"pato ferrão" , "likhare":"andorinha" , "likhoko":"rola de colar" , "likhuku":"corvo" , "likhururupi":"pombo bravo" , "liyethe":"tecelão" , "maarwe":"noitibó" , "mariye":"pardal" , "mwanakhupi":"águia" , "mwenke":"garça branca" , "nampeya":"bico de serra" , "nansirisiiri":"papa-moscas" , "naphipi":"pássaro martelo" , "nkhiliyo":"melharuco, abelhuco" , "nriyo":"tordo" , "nrweerwe":"gaivota" , "ntou":"mergulhão" , "nttwiittwi":"tentilhão" , "nvorokolo":"toda negra" , "phera":"viúva" , "saaka":"milhafre" , "eheneene":"rã pequeno" , "evili":"víbora" , "kasa":"tartaruga marinha" , "khuka":"jibóia" , "konya":"crocodilo" , "lumme":"rã" , "luuriiya":"camaleão" , "naakonkho":"lagarto" , "naphulu":"sapo" , "ntapwe":"varano" , "nyookha":"cobra" , "okhapa":"cágado" , "epamphani":"pirilampo, vagalume" , "jepuje":"gafanhoto verde" , "khooru":"lesma" , "khoropa":"caracol" , "khukuuni":"percevejo" , "kuuku":"mosquito" , "likuruthu":"borboleta" , "lipalaka":"gafanhoto" , "livu":"vespa" , "liweephe":"barata" , "mempe":"mosca" , "monkolo":"mourão, milepeia, maria-cafe" , "mpweechakhali":"louva-a-deus" , "mwiititiri":"lupelula, libelinha" , "mwinoono":"formiga guerreira" , "naamunku":"lagarta" , "namareere":"centopeia" , "nazope":"locusta" , "nthankula":"formiga vermelha" , "ntuutu":"sanguessuga" , "ntthatto":"centípede grande" , "nyuukhi":"abelha" , "opai":"abelha pequena" , "opaphaani":"pulga" , "oshuwa":"térmite, cupim" , "pottela":"mosca tsetse" , "ranttaazi":"arranha" , "shaawa":"piolho" , "suuku":"formiga" , "thuukwe":"formiga preta" , "tteette":"caraça" , "ttekenya":"matacanha" , "wenye":"escorpião" , "yaalaala":"centopeia pequena" , "yaazu":"pulga pequena" , "ziipwe":"grilo" , "zorope":"gafanhoto pequeno" , "zupi":"besoiro" , "jajakhwera":"peixe manteiga" , "jakalala":"roncador" , "kalampisi":"xaréu" , "kempeeni":"peixe lua" , "khooko":"peixe zebra" , "khuvaavi":"magumba" , "koyo":"safio" , "kupukupu":"peixe enxada" , "likhena":"sargo" , "likhereera":"pargo" , "likwantu":"solha, linguado" , "livuwezi":"anequim" , "mariye":"peixe voador" , "muuka":"enguia" , "mwinkhuuri":"meia agulha" , "nakhutta":"garoupa" , "naphome":"atum" , "nkalaala":"peixe agulha" , "nkhizipula":"barbudo" , "nkhuttaji":"salmonete" , "nrenjele":"machope" , "nrinttisi":"pescadinha" , "nshunki":"cabeça martelo" , "nsonyo":"bicuda" , "nsulu":"tubarão" , "ntthonkwe":"carapau" , "ntuupwe":"macujana" , "nyokoyoko":"anchoveta" , "opwaalo":"tainha" , "pakayau":"bacalhau" , "papaahi":"ocar" , "phoopwe":"bagre" , "piilu":"tubarão-serra" , "puuttha":"patana" , "raaya":"areeiro" , "saritiinya":"sardinha" , "seera":"serra" , "shaala":"malanúria" , "swaani":"lasca" , "thakanta":"gonguri" , "ttepha":"tarpão" , "tthala":"raia" , "tthantta":"peixe ladrão" , "tthoolo":"peixe pedra" , "khaala":"caranguejo" , "khaapa":"camarão" , "kiisi":"lula" , "liwapa":"camarão fino" , "mwiikhampa":"lagosta" , "nakusampe":"medusa" , "nankumi":"baleia" , "njaaja":"bicho marisco" , "phweza":"polvo" , "punusi":"golfinho" , "vuwa":"peixe-boi" , "ekhululu":"cabrito do mato" , "jaakara":"jagra" , "kaluwaluwa":"gato de mato" , "kattupu":"lontra" , "khiwaapa":"lagartixa" , "khoole":"macaco-cão, babuino" , "khuve":"ratazana" , "khuzupa":"hiena" , "matthaje":"esquilo" , "miiji":"cão selvagem" , "mwiinlema":"morcego de fruta" , "namarokolo":"coelho" , "nanthala":"chacal" , "nantuuthu":"morcego" , "nari":"búfalo" , "nazoro":"antílope", "njojo":"rinoceronte" , "njuusi":"osga" , "nnyapa":"gato bravo" , "nrowani":"serval" , "nthulu":"manguço" , "ophako":"javali" , "puukhu":"rato" , "shuuwi":"leopardo" , "siipa":"leão" , "ttheepo":"elefante" , "ttheji":"ratazana de caniço" , "tthomotto":"hipopótamo" , "tthooro":"chiquinho" , "tthuko":"prótele" , "khavalo":"cavalo" , "kuluwe":"porco" , "likukhuwi":"galo" , "lipatha":"pato" , "mompe":"vaca" , "mpiiru":"peru" , "mwanakhu":"galinha, galo" , "mwanapwa":"cão" , "nakolotto":"pato macho"  , "enkamiya":"camelo" , "nrurumpi":"bode" , "paakha":"gato" , "puuru":"burro" , "puuzi":"cabrito" , "pwittipwitthi":"ovelha" , "aa":"sim" , "aye":"sim" , "ayo":"sim", "aphano":"agora, depois" , "atha":"nada, nenhum" , "-enki":"muito, a maioria, maior parte" , "je":"então? porquê? como?" , "kavi":"quanto?" , "kemaani":"ora, bem, esta bem, esta certo" , "khula":"cada, qualquer" , "lini":"quando?" , "masi":"mas" , "na":"e, com, na companhia de(a)" , "niini":"quê? o quê?" , "-oshi":"tudo, inteiro" , "paani":"quem?" , "theenya":"também, de novo" , "toovi":"como?" , "vai":"aonde?" , "wala":"não" , "asali":"mel" , "chiima":"massa" , "enyanyaasi":"ananás" , "epwiri":"ervilha" , "kahawa":"café" , "khaazu":"castanha de caju" , "khuutte":"feijão" , "laayi":"ovo" , "laazu":"banana" , "leethi":"leite" , "maati":"água" , "mafuttha":"óleo, gordura" , "manka":"manga" , "manttiiyokha":"mandioca" , "manttuwi":"amendoim" , "mashaza":"papas" , "mathapa":"verdura" , "mmwishili":"chá" , "muuwa":"cana sacarina, cana doce" , "mwiinyu":"sal" , "naazi":"coco" , "nakharaka":"batata doce" , "nampette":"milho, maçaroca" , "nantthatto":"quiabo" , "nchiri":"pepino, melão" , "nlimu":"limão" , "nrapo":"abóbora" , "nraranja":"laranja" , "nshala":"lanho" , "nshuzi":"tempero, molho, caril" , "nthele":"arroz descascado" , "ntthama":"sorgo, mapira" , "nyama":"carne" , "ofu":"farinha" , "osura":"seiva de coqueiro, espécime de bebia alcoólica extraída do coqueiro" , "paphai":"papaia"  , "phaau":"pão" , "piriphiri":"pimenta" , "sahani":"prato de comida" , "samini":"óleo, gordura" , "sapola":"cebola" , " sokhari":"açúcar" , "swi":"peixe" , "ttimatthi":"tomate" , "ttoosi":"sumo de caju" , "-kumi":"saudável, acto ou efeito de estar em boas condições" , "mathapa-mawishi":"cor verde, folhas verde" , "nili":"cor azul", "ofuphea":"ser baixo, ser curto" , "okakhamela":"estar vazio de água" , "okhomaala":"ser forte, o estado de uma fruta ou animal estar pronto para o consumo ou uso" , "okhuttuwa":"cor vermelha" , "okhwea":"ser fácil, baixo custo" , "olakala":"cor branca" , "olemela":"acto ou efeito de pesar, pesado" ,  "olepa":"ser alto, longo" , "olipa":"ser caro, duro" , "olukuza":"estar quente" , "olwaaziwa":"estar doente" , "onaana":"estar molhado" , "oneneva":"ser gordo" , "onyakhuwa":"estar sujo" , "onyuunya":"ser azedo" , "opushuwa":"acto de ser pequeno, pouco" , "oriipa":"ser preto, escuro " , "oshapwea":"ser bom, bonito" , "osoosa":"ser picante" , "osuluhea":"ser respeitoso" , "otakhala":"ser mal, feio" , "othaajiri":"ser rico, enriquecer" , "othuwa":"estar limpo, perder afeito" , "ottapitta":"ser doce" , "otura":"estar desafiado" , "otuva":"ser gostoso" , "oveavea":"ser leve" , "owali":"ser invencível" , "owaawa":"ser amargo" , "ozizima":"estar frio" , "-pheya":"novo" , "safarawu":"amarelo" , "-ttitthi":"menor" , "-ttitthiru":"pequeno", "waaminea":"ser fiel" , "waatta":"ser muito" , "waazu":"estar nu, sem cobertura" , "wiicha":"ser fundo" , "wiitaala":"estar cheio, estar cheio de" , "owishi":" acto ou efeito de não estar maduro" , "woolowa":"ser mole, amolecer" , "wootta":"ser magro, emagrecer" , "ewulu":"maior" , "wuuluvala":"envelhecer" , "wuuma":"estar seco, estar duro" , "harufu":"escrita" , "khalamu":"canetas, lápis, lapiseira" , "khiyoni":"madrassa, escola alcorânica" , "kithaapu":"livro" , "kontha":"matemática" , "liivuru":"livro" , "lipau":"ardósia islâmica" , "luuka":"língua" , "nakhiyoni":"aluno" , "nlanko":"capitulo, unidade temática" , "nttakhuzi":"palavra" , "nzina":"nome" , "osoma":"estuar, ler" , "shikola":"escola" , "waatikha":"escrever" , "warakha":"carta, papel" , "yuwo":"livro religioso" , "hamila":"gravidez" , "hooma":"febre" , "jaraha":"cicatriz" , "jilejile":"epilepsia" , "kamasi":"constipação" , "khipeepe":"mudo" ,"kohowa":"tuberculose" , "lihonka":"falta de dente (adulto)" , "likhwatta":"ferida" , "likuma":"ferida na cabeça" , "lipita":"elefantíase" , "lipweha":"influenza" , "mafuwa":"asma" , "maithi":"cadáver" , "makuttula":"lepra" , "mattapiso":"vómito" , "mwanyanyama":"reumatismo"  , "nshakoshako":"lombrigas, ascardiase" , "nshuluwa":"sarampo" , "ohara":"diarreia"  , "okothomola":"tossir" , "olwaaza":"dor" , "onai":"filária" , "oneena":"comichão" , "osola":"menstruação" , "ottapika":"vomitar" , "ovipa":"inflamação" , "ovulala":"ferir-se" , "safura":"anemia" , "sakhara":"coma" , "shuluzi":"vertigem" , "supiyaani":"paralisia" , "tekhume":"soluço" , "thiipa":"medicamento" , "tuutu":"maluquice, insanidade mental" , "vazaliye":"sarna" , "wattiya":"surdo" , "wazimu":"loucura" , "woohooni":"cego" , "woovu":"pus" , "ekumi":"saúde" , "epwiri":"varicela" , "haali":"estado de saúde" , "haalu":"tio maternal" , "maama":"mãe, tia maternal" , "maathi":"tia paternal" , "manna":"marido" , "manthe":"cunhada" , "maphapo":"gémeos" , "muukha":"esposa, mulher" , "mwaana":"filho (a)" , "mwanasisa":"órfão (ã)", "nkhwe":"sogro (a), genro, nora" , "nlamu":"cunhado (a)" , "nlupu":"irmão (a) do sexo oposto" , "ntuulu":"neto (a), sobrinho (a)" , "nuunu" : " irmã mais velha" , "nshuwani":" primo, prima" , "paapa":"pai, tio paternal" , "piipi":" avó" , "pwaapu":"avô" , "ttwi":"irmão (a) do mesmo sexo" , "akhili":"inteligência" , "alama":"sinal" , "arufu":"cheiro" , "ekhaakhaakha":"amargura" , "haakhi":"certeza, direito, verdade" , "haari":"calor" , "haaya":"vergonha" , "hapari":"novidades" , "heeri":"paz" , "huruma":"misericórdia, compaixão" , "jala":"fome" , "jozi":"sonho, visão" , "khweeli":"verdade" , "kiiswa":"causa, motivo" , "kuvu":"força" , "mahapa":"amor" , "makhaamu":"capacidade, nível, possbilidade" , "matteso":"azar" , "mwaasa":"conversa, motivo" , "mwanzo":"princípio" , "mwiinano":"limite, fronteira" , "mwiisho":"fim, finalidade" , "nafaasi":"vontade" , "nhali":"Espaço dentro de uma coisa" , "ohali":"sitio" , "vahali":"lugar" , "nnyottha":"sede" , "nswammaha":"perdão" , "nyoottha":"sorte, dom" , "ojika":"ignorância" , "olavilavi":"esperteza" , "oshanka":"espanto" , "oshawi":"feitiço" , "oswanifu":"inventor, sobredotação" , "ovilela":"paciência, pacientar" , "ozivala":"dureza, força" , "parakha":"bênção" , "phantte":"direcção" , "phuumu":"alma, duração respiratório" , "raku":"tempos passados" , "shariya ":"justiça, razão" , "shauri":"pensamento, ideia" , "tafauthi":"diferença, dificuldade" , "thwaama":"esperança" , "varanka":"impaciência, rapidez" , "viittha":"luta" , "waahati":"promessa" , "woopora":"maneira, modo, formato" , "swaafu":"vez" , "yenzi":"reinado, era, mandato" , "esura":"ilha" , "eshuulu":"termiteira" , "kashikhazini":"norte" , "khava":"mangal" , "kulu":"colina, duna" , "kusini":"sul " , "laakwa":"langua" , "lifufu":"poeira" , "lipuro":"lugar" , "liwe":"pedra" , "liwiku":"nuvem" , "liwipi":"onda" , "makaaripi":"oeste, período entre 16horas as 18horas" , "malawa-njuwa ":"leste" , "mattophe":"barro, lama" , "mishaka":"areia" , "muuttho":"rio, canal" , "mwaako":"montanha" , "mweezi":"lua" , "mwiivuuli":"sombra dum objecto" , "njuwa":"sol" , "ntthatta":"lago, charco" , "ntthottowa":"estrela" , "nttima":"costa" , "olumwenku":"mundo, terra" , "ottitthima":"trovão" , "ozerima":"relâmpago" , "pahari":"mar" , "pheevo":"vento" , "pinku":"céu" , "thuttu":"mato" , "tuniya":"terra" , "vuula":"chuva" , "yaavula":"maré" , "yiivuli":"sombra dum ser vivo" , "1":"mote, wahiti" , "2":"piiri, tineene" , "3":"ttatthu, talata" , "4":"nne, aruba" , "5":"thaanu, hamusa" , "6":"sitha" , "7":"sapa" , "8":"naane, thamaaniya" , "9":"tiisiya, khentta" , "10":"khumi, anxara" , "20":"eshiriini" , "30":"talaathiini" , "40":"arubaiini" ,"50":"hamusiini" , "60":"sithiini" , "70":"sapiini" , "80":"thamaaniini" , "90":"tiisiini" , "100":"miiya" , "1000":"alufu mil" , "ajihi":"testa" , "eeshwa":"cabeça" , "efuwa":"tórax" , "ekwakwinyo":"cotovelo" , "elevu":"queixo" , "enyokonyoko":"costas" , "erukulu":"ventre; gravidez" , "etata":"palma" , "hapa":"fígado", "huula":"voz" , "khoza":"tornozelo" , "kophikophi":"pestana" , "lifuzi":"ombro" , "liino":"dente" , "liisho":"olho" , "likaphwa":"sovaco" , "likhonkolo":"osso" , "likhope":"unha" , "likosi":"nuca" , "likutha":"joelho" , "liphaja":"coxa" , "maattha":"saliva" , "maavi":"fezes" , "marupo":"intestinos, tripa" , "mikhojo":"urina" , "misharafa":"barba lateral" , "mishozi":"lágrima" , "mpipili":"canela" , "muulu":"perna" , "mwaanya":"espaço central entre os dentes" , "mwiili":"corpo" , "naalokholokho":"úvula" , "njompwe":"umbigo" , "etata ya nkono":"mão" , "nkhono":"braço" , "nlaku":"bochecha" ,"nlimi":"língua" , "nlomo":"boca" , "nshiilo":"orelha" , "ntari":"careca" , "ntika": "artéria, veia" , "nttakho":"nádega" , "ntthupo":"barriga" , "nyuuli":"cabelo" , "nzazu":"pulmão" , "nziwa":"seio" , "ohiniini":"gengiva" , "okooko":"cérebro" , "ovuzi":"pêlo" , "pavu":"costela" , "phula":"nariz" , "pwi":"cabelo branco" , "rooho":"coração" , "shafu":"barriga de perna" , "shapala":"pele" , "siiko":"pescoço" , "siiyo": "sobrancelhas" , "sooko":"punho" , "taamu":"sangue" , "ttevu":"barba" , "wamwe":"vesícula biliar" , "yaala":"dedo" , "yuunu":"cintura" , "kipetto":"barbatana" , "likhope":"garra, pata" , "lipaphelo":"asa" , "lipururu":"pena fina" , "livalako":"escama" , "mwiiwa":"espinho" , "nkhira":"cauda" , "nlakhwilakhwi":"opérculo" , "nnyaka":"chifre" , "nrenka":"pena" , "nshavu":"guelra" , "elema":"armadilha de peixe" , "kaafi":"remo menor" , "kalawa":"barco à vela" , "khavoko":"rede de pesca arresta" , "kiiya":"quilha" , "leemi":"leme" , "loomo":"proa" , "mwaatiya":"barco pequeno" , "nanjoolo":"anzol" , "nankura":"âncora" , "nlikotthi":"mastro" , "nsifi":"fio de pesca" , "ntthaka":"vela de barco" , "ntthavi":"rede de pesca" , "nttoro":"canoa" , "paketi":"navio" , "phootto":"vara que move o barco" , "phwaani":"praia de pesca" , "reemu":"remo maior" , "sheezi":"popa" , "fulani":"pessoa qualquer" , "haakhimu":"chefe da clã" , "masikhini":"pobre" , "mfalume":"responsável máximo, governante" , "muukha":"mulher, esposa" , "mwaana":"bebé" , "mwaari":"rapaz circuncidado" , "mwennyewe":"dono" , "mwinyi":"senhor" , "mwiitthwaana":"escravo" , "mwiivi":"ladrão" , "mwimpamela":"pessoa do interior" , "nakhinzi":"senhora nova, senhorita" , "namwiiya":"ladrão" , "napiyu":"profeta" , "natutu":"maluco" , "nazimola":"menigo, pedinte" , "nhano":"senhora da raça branca" , "nhinti":"indiano, indiana" , "njokwe":"albino" , "njoojo":"pessoa suahíli" , "njuwi":"conhecedor" , "nkelezi":"inglês, inglesa" , "nkoti":"pessoa da  região do povo  koti" ,"nlavilavi":"pessoa esperta" , "nletto":"hóspede" ,"nlolo":"tolo", "nlume":"homem" , "nnatti":"menina de 10-12 anos" , "nsimaana":"criança" , "ntteetthe":"recém-nascido" , "nttompe":"homem novo" , "ntthume":"apóstolo" , "nttunkhulu":"líder, mais velho" , "nunu":"senhora" , "nwali":"pessoa invencível" , "omathi":"multidão, povo" , "paratuli":"malandro rogue" , "pinaatamu":"ser humano" , "reekule":"régulo local" , "shaapu":"moço" , "swahapa":"discípulo" , "swaipu":"amigo" , "thaajiri":"pessoa rica" , "yaaya":"criada(a) de um bebé" , "erapi":"ramo" , "erikitthili":"tronco" , "lipapatthu":"casca de árvore" , "mmanka":"mangueira" , "moopo":"bananeira" , "mpaphai":"papaieira" , "muutthi":"árvore" , "nchina":"base de árvore" , "nlapa":"embondeiro" , "nluwa":"flor" , "nraranja":"laranja, laranjeira" , "nshumo":"fruto" , "ntathaari":"raiz" , "nthala":"bamboo" , "nthapa":"folha" , "nyaani":"capim, grama" , "peewu":"semente" , "phaatta":"bifurcação" , "phunje":"caroço" , "ejapi":"batina musslumamo" , "elatthu":"sapato" , "hizaara":"calças" , "ezaara":"calças" , "feeta":"jóia de prata" , "hempe":"camisa" , "japheyo":"chapéu, boné" , "juupa":"casaco comprido" , "kakhana":"pulseira" , "kapittula":"calções" , "khazako":"casaco" , "khimau":"pûlover" , "khoopiri":"jóia de cobre" , "koofiya":"chapéu pequeno" , "kuwo":"roupa" , "leeso":"lenço" , "miiwani":"óculos" , "nnyaanya":"farrapo" , "nshuki":"véu" , "osaka":"missanga" , "pakhoora":"bengala" , "papukhu":"capulana preta" , "peetthe" : "anel" , "pitau":"botão" , "poolosa":"bolso" , "puluza":"blusa" , "rupi":"capulana colorida" , "saaya":"saia" , "shapatthu":"sapato" , "shinela":"chinelo" , "shumpureero":"guarda-chuva" , "suntuura":"cinto" , "tamanko":"chinelos de madeira" , "tarizi":"chapéu islâmico" , "tukuzi":"saiote traditional" , "weero":"jóia de ouro" , "zompo":"jóias" , "ekoti":"língua falada por povo koti" , "etthu":"coisa, algo" , "ezuku":"língua portuguesa" , "hantisi":"conto tradicional" , "haraamu":"acto ilícito" , "harusi":"casamento" , "karaha":"acto lícito" , "kaswita":"coro religioso" , "khaaiza":"conto tradicional" , "khalawe":"circuncisão masculina" , "khapuri":"sepulcro, campa" , "khwaare":"pau de ritmo" , "kittaphi":"provérbio" , "koma":"batuque, dança" , "Koti":"As Ilhas onde vive o povo koti, as ilhas primeiras do distrito de Angoche" , "lifunku":"parte, porção" ,"lihimo":"clã, tribo" , "liipo":"canção" , "likhenkere":"arco" , "likorea":"poesia tradicional do povo koti" , "liphotto":"cova" , "luwattho":"pisada, pegada" , "maali":"riqueza, bens materiais" , "mahari":"dote, lobolo" , "majathi":"fazenda, bens materiais" , "motthoni":"inferno" , "mphira":"borracha, bola, jogo" , "mwaari":"rito de iniciação" , "mwiikho":"proibição, tabu" , "nakula":"tipo dança tradicional o povo koti" , "njinka":"bicicleta" , "nkukutta":"veículo motorizado" , "nlope":"trombeta" , "Nluku":"Deus" , "Nnyizinku":"Deus" , "nraakho":"armadilha" , "nrozi":"assobio" , "nshapa":"machamba" , "nshuhuti":"pedra tumular" , "nsikitthi":"mesquita" , "nsilimpo":"baloiço" , "nswala":"tapete de oração" , "nti":"terra; região" , "ntteeke":"avião" , "ntthaji":"jogo tradicional, ntxuva" , "ntuka":"loja" , "nzoope":"dança tradicional com corda" , "nzurukhu":"dinheiro" , "ofuka":"jejum, amarrar, fechar" , "parampara":"celebração tradicional" , "Parapaatho":"Cidade de Angoche" , "pazari":"mercado" , "piyanshara":"negócio" , "pinkuni":"céu" , "Ramadani":"Último mês do calendário lunar do povo Koti" , "safari":"viagem" , "shiripitaale":"hospital" , "tarikhi":"caminho" , "thapiya":"costume, comportamento" , "tiini":"religião" , "tuufu":"dança tradicional do povo da região norte de Moçambique" , "vilalo":"cemitério" , "wahala":"história" , "zaakha":"oferta caridosa" , "zimola":"esmola" , "emamu":"Líder, dirigente","hemphe":"camisa", "nfwalume":"Governante", "swaipu":" amigo, amiga", "nshirikha":"colega", "nsimaana":"crinca", "ttiitthiiru":"algo pequeno, coisa pequena", "nttitthiiru":"alguem mais novo, alguns seres pequenos" "miiyo":"eu" , "weeyo":"tu","ye":"ele, ela" , "fweeyo":"nós" , "mweeyo":"vocês" , "yo":"eles, elas" , "-aka":"meu" , "-awo":"teu" , "-awe":"dele, dela" , "-etthu":"nosso" , "-enu":"vosso" , "-aya":"deles, delas" , "chowero":"casa de banho" , "eruttu":"capoeira" , "ettakha":"janela" , "fuutha":"cinza" , "kaatthi":"quarto de dormir, compartimento" , "khateera":"cadeira" , "khinampo":"cal, giz" , "khukulu":"cama imóvel; banco" , "khuuni":"lenha" , "laavi":"esteira" , "lifiya":"pedra para o lume"  , "likokoro":"quintal" , "livenu":"varanda" , "loosi":"fumo" , "makhala":"carvão" , "meeza":"mesa" , "moottho":"fogo" , "muuri":"parede" , "nanjijinji":"cama de travessas de palha" , "nlako":"porta" , "nlipu":"poço" , "nlivuku":"por baixo da cama" , "nsana":"sala" , "ntakataka":"capim de cobertura" , "ntthala":"copa; celeiro" , "nyuupa":"casa" , "olili":"cama" , "onti":" minha terra, em casa" , "sakafu":"tecto" , "suphuro":"esteira redonda" , "vathi":"chão" , "vitutu":"lixo" , "zinku":"chapa" , "juumwa":"sexta-feira" , "jumwaa-monsi":"sábado" , "jumwaa-phiili":"domingo" , "jumwaa-ttaatthu":"segunda-feira" , "jumwaa-nne":"terça-feira" , "jumwaa-thaanu":"quarta-feira" , "aluhamisi":"quinta-feira" , "elukuluku":"meio dia" , "juuzi":"antes de ontem" , "leelo":"hoje" , "lifwajiri":"madrugada" , "makaaripi":"após o sol" , "meesho":"amanhã" , "mfunko":"mês" , "mwaakha":"ano" , "njuwa-looveva":"tarde" , "omuri":"sempre" , "osikhu":"noite" , "siikhu":"dia" , "sumana":"semana" , "supu":"manhã" , "taana":"ontem" , "wakathi":"hora" , "alikofwa":"saco de palha" , "eesu":"faca" , "ekakasi":"tigela" , "ekhalako":"panela de barro para caril" , "enyipo":"panela e barro para arroz" , "eraaro":"ralador" , "eruka":"peneira pequena" , "esese":"coador" , "esurupa":"saco de palha" , "ewajo":"enxó" , "ewako":"raspador, raspadeira" , "fosholo":"pá" , "kaattha":"cabaça" , "kakhela":"pente" , "khaara":"rodilha para a cabeça" , "khapala":"corda de palha" , "koopho":"copo" , "kurukuha":"pilão pequeno" , "likho":"colher de pau" , "likhompe":"candeeiro" , "liphowa":"concha" , "livikelo":"soprador manual" , "luuzhu":"lâmpada eléctrica" , "maritela":"martelo" , "mfukho":"saco de pano" , "mfumeeno":"serra, serrote pequeno" , "mvini":"cabo" , "napampa":"cesto de palha" , "njeeche":"panela para massa" , "njepe":"enxada" , "nkhavu":"panela para ferver água" , "nkhittu":"pilão" , "nkhoi":"corda" , "nkhukwi":"tampa feita de barro" , "nkokhi":"zagaia" , "nrinki":"jarro de barro" , "nseelo":"vassoura" , "nshelo":"peneira" , "nshokha":"machado" , "nthi":"pilador, almofariz" , "nttetthe":"flecha; arco e flecha" , "nttou":"tambor" , "nveetho":"batedor" , "parathu":"prato" , "puntukhi":"arma" , "pusulaana":"tigela" , "puuli":"chaleira" , "sheko":"catana curta" , "suupha":"garrafa" , "thaapwa":"tábua" , "thizaalo":"frigideira" , "thizoora":"tesoura" , "ttiilo":"bandeja de madeira" , "thaalo":"bandeja feita de mica ou metal" , "yiiloolo":"espelho" , "yoopo":"utensílio doméstico" , "yuuku":"panela feita de barro para guardar água" , "yuuma":"ferro","ofinikha":"tapar, cobrir" , "ofiya":"chegar" , "ofuka":"amarrar , fechar" , "ofukula":"desamarrar, abrir" , "ofula":"lavar roupa" , "ofuttha":"puxar" , "ohamanya":"roubar, baralhar" , "oharipu":"estragar" , "ohisapu":"marcar o preço, contar, numerar" , "ohukhumu":"castigar" , "ojeka":"construir" , "ojiya":"pescar com uma rede" , "okaphula":"ferver, receber algo arremessado" , "okattha":"cortar, atravessar, lavar roupa sem sabão" , "okhea":"plantar" , "okhola":"pegar" , "okhoza":"acender, ligar um instrumento" , "okhuja":"dobrar" , "okhuna":"coçar, ralar" , "okhurupa":"capinar" , "okhuva":"despejar água" , "okottola":"cortar árvore" , "okukuttha":"passar um pano, limpar" , "okutthana":"encontrar-se, cruzar" , "olaavo":"deslocar, sair, retirar-se" , "olankha":"levantar, acordar" , "olatta":"assemelhar" , "olawa":"ir" , "olima":"capinar, cultivar" , "olokottha":"apanhar do chão" , "olompa":"orar, suplicar" , "olotta":"seguir" , "olowa":"pescar de anzol, enfeiticar" , "olutta":"atar, ligar com um nodo, conectar" , "omanya":"descascar" , "omattha":"colar aplicando barro ou cimento" , "omeya":"repartir" , "onola":"afiar" , "onozela":"ensinar" , "onyakula":"fomentar o barulho" , "onyamala":"calar" , "opakhira":"embarcar, carregar" , "opakhula":"descarregar" ,  "opakhuwa":"desembarcar" , "operekha":"enviar, acompanhar, encomendar" , "ophaja":"rachar" , "ophaka":"variar" , "ophima":"medir, mensurar" , "ophinttula":"virar" , "opokhera":"receber" , "oposa":"noivar" , "opuwa":"aparecer" , "opwattha":"lavrar" , "opwecha":"quebrar, partir" , "opweha":"guardar" , "orala":"praticar sexo, coabitar" , "orema":"cortar, assassinar" , "oretta":"fazer" , "orintha":"torcer" , "oripha":"pagar" , "orupala":"saciar" , "oruti":"voltar" , "osala":"ficar" , "osaya":"caçar, procurar" , "oseela":"varrer" , "oshamula":"pentear" , "oshawa":"emaranhar" , "osheza":"brincar" , "oshija":"cortar, abater" , "oshoma":"espetar, picar" , "oshukha":"escovar" , "oshukhula":"hastear velas do barco, abrir uma guarda-chuva" , "osikana":"encontrar" , "osoma":"ler, aprender" , "osukhuma":"empurrar" , "ota":"vir" , "otatha":"sacudir" , "othama":"mudar" , "othata":"organizar" , "othaula":"escolher, seleccionar", "othipa":"cavar, aprofundar" , "othipela":"enterrar" , "othokorela":"guardar com segurança, acumular por muito tempo" , "othoonya":"apontar" , "othotola":"visitar" , "othowa":"faltar, sumi, escassez" , "othurumela":"espreitar" ,  "othuula":"levar" , "otiisa":"trazer" , "ottekha":"tirar líquido" , "ottha":"pôr, meter, inserir, colocar" , "ottheya":"armar" , "otthoowa":"reaparecer" , "ottiwula":"furar" , "ovaala":"ungir" , "ovaasha":"trançar" , "ovaha":"dar livremente" , "ovaruwa":"rasgar-se" , "ovava":"voar" , "ovikana":"ultrapassar" , "ovitelela":"assoprar" , "ovinya":"espremer" , "ovira":"entrar, passar" , "ovitha":"esconder" , "ovuja":"quebrar no meio" , "ovula":"despir" , "ofufula":"fazer reviver, ressuscitar" , "ofuushula":"lavar a cara" , "ofwa":"morrer, estar disfuncional" , "ohapala":"embriagar" , "ojanjela":"trotar" , "ojoosa":"lavar-se" , "okhojela":"urinar, mijar" , "okothomola":"tossir" , "okattuva":"coxear" , "olala":"dormir" , "olila":"chorar" , "olwaaza":"doer" , "omila":"tirar ranho" , "onawa":"lavar as mãos" , "oneena":"sentir comichão" , "onya":"cagar, chover" , "opiya":"bater" , "orapalela":"deitar-se" , "oshokhera":"cansar" , "osiila":"ouvir" , "osiileza":"escutar, prestar atenção" , "othepela":"passear" , "otikita":"fazer cócegas" , "otthira":"fugir, correr" , "oturu":"ferir" , "ovikela":"carregar nos ombros" , "ovipa":"inflamar" , "ovitelela":"soprar" , "ovokola":"procriar, dar luz a um bebe" , "ovujuwela":"suar" , "ovumula":"descansar, respirar, repousar" , "waachimula":"espirrar" , "weemela":"ficar de pé, parar" , "weettetta":"andar, mover-se" , "wiinama":"inclinar" , "wiitthuuwa":"descansar" , "woona":"ver" , "woowa":"tomar banho", "ochila":"moer" , "ofupula":"pilar" , "okhalaka":"torrar" , "okhatta":"amassar, massagear" , "oluka":"temperar, açucarar, salgar, adicionar um ingrediente" , "omanikha":"grelhar" , "oshuma":"colher fruta" , "otheluwa":"fervura de água" , "othita":"descascar cereal" , "othuka":"peneirar, separar grãos de tamanho diferente sem ventilar" , "otuthunya":"carilar comida" , "ovotta":"moer no pilão" , "ovuwa":"massar" , "wiipikha":"cozinhar" , "woocha":"assar, fritar" , "ocha":"amanhecer" , "okwa":"cair" , "olukula":"queimar" , "ophutula":"arrebentar" , "oripa":"anoitecer" , "oshuluula":"verter" , "otherenea":"escorregar" , "otthamuwa":"nascer do sol, faiscar" , "ottoonka":"pingar" , "otupweela":"pôr do sol, mergulhar na água" , "ovutta":"apodrecer" , "ovwa":"baixar, vazar" , "owula":"crescer" , "ozama":"afundar" , "ozima":"apagar-se" , "waalea":"florir" , "weeleela":"flutuar" , "wiittikha":"despejar-se, entornar-se" , "woottha":"germinar, aquecer-se" , "ovuma":"soar" , "ochelisa":"cumprimentar no período de manha" , "oja":"comer" , "ojipu":"responder" , "okhoronowa":"ressonar" , "okhuwa":"chamar, gritar" , "olapa":"lamber, malambe, baobá" , "oleeza":"despedir" , "olola":"pedir por oferta, mendigar" , "oluma":"morder" , "olupa":"dizer, falar" , "omiza":"engolir" , "onywa":"beber" , "ophoota":"chupar" , "orafuna":" comer comida sólida" , "oripelisa":"cumprimentar no período de tarde" , "othea":"rir" , "ottakhula":"falar" , "ottapikha":"vomitar" , "otthema":"cuspir" , "oveka":"pedir" , "ozunkumuza":"conversar, sussurrar, desabafar" , "waala":"contar história" , "waamwa":"mamar" , "waapa":"murmurar, coxear" , "waarimulav":"bocejar" , "wiipa":"cantar" , "wiisha":"acabar" , "wiishukha":"descer" , "wiishusha":"fazer baixar, fazer descer" , "wiittha":"despejar, chamar" , "wiiya":"roubar, ser" , "wiiyana":"ter" , "winkha":"dar" , "wookola":"endireitar, esticar uma corda", "woosa":"lavar" , "woowelela":"nadar" , "wumba":"criar divinamente" , "wuntuwanya":"agitar" , "wuula":"matar" , "wuumana":"lutar" , "wuupa":"moldar" , "wuuzanya":"comprar" , "wuuzanyisa":"vender" , "ofikhiri":"pensar" , "ofurahi":"alegrar" , "ofwaza":"teimar" , "ohata":"mentir" , "ohoowa":"sofrer" , "ojali":"interessar-se" , "ojuwa":"saber , conhecer" , "okatthala":"recusar" , "okhattaza":"proibir" , "okheeti":"desmentir" , "okhitiri":"aguentar" , "okhupali":"aceitar" , "okupusa":"fazer lembrar" , "olema":"viciar, mimar" , "olikha":"deixar" , "olottha":"sonhar" , "onoza":"mostrar" , "onukha":"cheirar mal" , "onukhela":"cheirar bem" , "opattha":"obter, achar, conseguir" , "opheta":"gostar, amar" , "ophuja":"perder com respeito" , "ororomela":"ter confiança, confiar" , "oruma":"mandar, ordenar" , "orupaza":"demorar" , "osahau":"esquecer" , "oshintta":"vencer" , "oshitahi":"respeitar" , "oshukhuru":"agradecer" , "osutisa":"fazer assustar" , "oswaamihi":"perdoar" , "otakha":"querer, desejar" , "otarau":"desprezar" , "othanya":"evitar, desprezar" , "otthekela":"causar, provocar" , "ottukhana":"insultar" , "otuturucha":"assombrar" , "otuvela":"agradar, acto de ser gostado" , "owahi":"poder" , "oweja":"esperar, aguardar" , "ozowera":"acostumar" , "ozuru":"consolar" , "waamini":"crer, acreditar" , "wantipu":"incomodar" , "wanziri":"difamar" , "wiinyuwa":"ter possesso" , "woova":"temer" , "wuupuwela":"recordar" , "wiiwula":"ladrar" , "woota":"provar" , "wuuza":"dizer" , "ovuuwa":"emergir" , "owaka":"raspar" , "owala":"vestir" , "owaza":"iniciar meninas, inventar, planear" , "owela":"subir" , "ozala":"semear, plantar" , "ozikha":"sepultar, enterrar" , "ozokonzela":"enrolar" , "ozukuluwa":"virar para outro lado sem forca externa" , "waakuva":"apressar" , "waalaka":"conta, numerar, fazer de conta" , "waanikha":"estender para secar" , "waarya":"brilhar" , "waatikha":"escrever" , "waattala":"arranjar" , "waawanya":"dividir, distribuir" , "waaza":"começar" , "waazima":"emprestar" , "weekesa":"olhar, procurar" , "weesa":"atirar, lançar" , "weetta":"ir (verbo auxiliar)" , "weettela":"ir buscar" , "wiikara":"expulsar" , "wiikhala":"sentar; morar, residir" , "wiina":"dançar, odiar" , "wiipaasha":"pedir por emprestado" , "wiirukha":"saltar"}
+    };
+
+    // mesclagem segura: não sobrescreve dados já existentes (preserva adições do usuário)
+    for (let [k, v] of Object.entries(baseWords)) {
+        if (!dictionary[k]) {
+            dictionary[k] = { pt: v, ex: "" };
+        }
+    }
+
+    // Garantir estrutura válida para todas as entradas
+    for (let key in dictionary) {
+        if (typeof dictionary[key] === 'string') dictionary[key] = { pt: dictionary[key], ex: "" };
+        if (!dictionary[key].ex) dictionary[key].ex = "";
+        if (!dictionary[key].pt) dictionary[key].pt = "";
+    }
+
+    // Funções principais
+    function saveToLocalStorage() {
+        localStorage.setItem('dicionario_koti_pro', JSON.stringify(dictionary));
+        updateStats();
+    }
+
+    function updateStats() {
+        const total = Object.keys(dictionary).length;
+        document.getElementById("totalEntries").innerText = total;
+    }
+
+    function renderNormalSearch() {
+        const query = document.getElementById("searchNormalInput").value.toLowerCase().trim();
+        const container = document.getElementById("normalResultsContainer");
+        if (!query) { container.innerHTML = "<p class='info-badge'>🔍 Digite uma palavra em Koti ou Português...</p>"; return; }
+
+        let resultsHtml = "";
+        let count = 0;
+        for (let [koti, data] of Object.entries(dictionary)) {
+            if (koti.toLowerCase().includes(query) || data.pt.toLowerCase().includes(query)) {
+                resultsHtml += buildResultCard(koti, data.pt, data.ex, koti);
+                count++;
+            }
+        }
+        if (count === 0) container.innerHTML = "<p style='color:#b91c1c;'>⚠️ Nenhuma entrada encontrada.</p>";
+        else container.innerHTML = resultsHtml;
+    }
+
+    function renderInverseSearch() {
+        const query = document.getElementById("searchInverseInput").value.toLowerCase().trim();
+        const container = document.getElementById("inverseResultsContainer");
+        if (!query) { container.innerHTML = "<p class='info-badge'>🔍 Escreva em português para buscar traduções inversas...</p>"; return; }
+
+        let resultsHtml = "";
+        let found = false;
+        for (let [koti, data] of Object.entries(dictionary)) {
+            if (data.pt.toLowerCase().includes(query)) {
+                resultsHtml += `<div class="result-item"><div class="result-word">${escapeHtml(koti)}</div><div class="result-trans">➜ ${escapeHtml(data.pt)}</div>${data.ex ? `<div class="result-example">📖 Ex: ${escapeHtml(data.ex)}</div>` : ''}<div class="entry-actions"><button class="edit-btn" data-word="${escapeHtml(koti)}">✏️ Editar</button><button class="delete-btn" data-word="${escapeHtml(koti)}">🗑 Remover</button></div></div>`;
+                found = true;
+            }
+        }
+        if (!found) container.innerHTML = "<p class='alert-error'>❌ Nenhuma tradução em português corresponde.</p>";
+        else container.innerHTML = resultsHtml;
+        attachEditDeleteEvents();
+    }
+
+    function buildResultCard(koti, pt, ex, originalKey) {
+        return `<div class="result-item">
+                    <div class="result-word">${escapeHtml(koti)}</div>
+                    <div class="result-trans">📌 ${escapeHtml(pt)}</div>
+                    ${ex ? `<div class="result-example">💬 ${escapeHtml(ex)}</div>` : ''}
+                    <div class="entry-actions">
+                        <button class="edit-btn" data-word="${escapeHtml(originalKey)}">✏️ Editar</button>
+                        <button class="delete-btn" data-word="${escapeHtml(originalKey)}">🗑 Excluir</button>
+                    </div>
+                </div>`;
+    }
+
+    function attachEditDeleteEvents() {
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.removeEventListener('click', handleEditClick);
+            btn.addEventListener('click', handleEditClick);
+        });
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.removeEventListener('click', handleDeleteClick);
+            btn.addEventListener('click', handleDeleteClick);
+        });
+    }
+
+    function handleEditClick(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        const entry = dictionary[word];
+        if (entry) {
+            document.getElementById("editKoti").value = word;
+            document.getElementById("editPort").value = entry.pt;
+            document.getElementById("editExample").value = entry.ex || "";
+            document.getElementById("formMessage").innerHTML = `<div class="alert-success">✏️ Editando: "${word}" — altere e clique em Salvar.</div>`;
+            // Muda para aba de edição
+            switchTab(2);
+            setTimeout(() => document.getElementById("editPort").focus(), 100);
+        }
+    }
+
+    function handleDeleteClick(e) {
+        const word = e.currentTarget.getAttribute('data-word');
+        if (confirm(`⚠️ Tem certeza que deseja remover "${word}" permanentemente?`)) {
+            delete dictionary[word];
+            saveToLocalStorage();
+            // Atualiza todas as visualizações ativas
+            refreshActiveTab();
+            document.getElementById("formMessage").innerHTML = `<div class="alert-success">🗑 Palavra removida com sucesso.</div>`;
+            setTimeout(() => {
+                if (document.getElementById("formMessage")) document.getElementById("formMessage").innerHTML = "";
+            }, 2000);
+        }
+    }
+
+    function refreshActiveTab() {
+        const activeTab = document.querySelector('.tab.active');
+        if (!activeTab) return;
+        const tabId = activeTab.getAttribute('data-tab');
+        if (tabId === '0') renderNormalSearch();
+        else if (tabId === '1') renderInverseSearch();
+        else if (tabId === '3') renderAdminList();
+    }
+
+    function renderAdminList(filterText = "") {
+        const container = document.getElementById("adminListContainer");
+        let entries = Object.entries(dictionary);
+        if (filterText) {
+            const lowerFilter = filterText.toLowerCase();
+            entries = entries.filter(([koti, data]) => koti.toLowerCase().includes(lowerFilter) || data.pt.toLowerCase().includes(lowerFilter));
+        }
+        if (entries.length === 0) {
+            container.innerHTML = "<p>📭 Nenhuma entrada corresponde ao filtro.</p>";
+            return;
+        }
+        let html = `<div style="display: grid; gap: 12px;">`;
+        for (let [koti, data] of entries) {
+            html += `<div style="background:#f1f5f9; border-radius: 20px; padding: 14px;">
+                        <div><strong style="font-size:1.1rem;">${escapeHtml(koti)}</strong> → ${escapeHtml(data.pt)}</div>
+                        ${data.ex ? `<div style="font-size:0.85rem; color:#475569; margin-top:6px;">📖 ${escapeHtml(data.ex)}</div>` : ''}
+                        <div style="margin-top: 10px; display: flex; gap: 10px;">
+                            <button class="edit-btn" data-word="${escapeHtml(koti)}" style="background:#fbbf24; color:#1e1b0a;">✏️ Editar rápido</button>
+                            <button class="delete-btn" data-word="${escapeHtml(koti)}" style="background:#ef4444;">❌ Excluir</button>
+                        </div>
+                    </div>`;
+        }
+        html += `</div>`;
+        container.innerHTML = html;
+        attachEditDeleteEvents();
+    }
+
+    function saveWordFromForm() {
+        const koti = document.getElementById("editKoti").value.trim();
+        const pt = document.getElementById("editPort").value.trim();
+        const ex = document.getElementById("editExample").value.trim();
+        if (!koti || !pt) {
+            document.getElementById("formMessage").innerHTML = `<div class="alert-error">❌ Preencha palavra em Koti e a tradução em português.</div>`;
+            return;
+        }
+        dictionary[koti] = { pt: pt, ex: ex };
+        saveToLocalStorage();
+        document.getElementById("formMessage").innerHTML = `<div class="alert-success">✅ "${koti}" salva/atualizada com sucesso!</div>`;
+        document.getElementById("editKoti").value = "";
+        document.getElementById("editPort").value = "";
+        document.getElementById("editExample").value = "";
+        refreshActiveTab();
+        setTimeout(() => {
+            if(document.getElementById("formMessage")) document.getElementById("formMessage").innerHTML = "";
+        }, 2500);
+    }
+
+    function clearForm() {
+        document.getElementById("editKoti").value = "";
+        document.getElementById("editPort").value = "";
+        document.getElementById("editExample").value = "";
+        document.getElementById("formMessage").innerHTML = "";
+    }
+
+    function exportToJSON() {
+        const dataStr = JSON.stringify(dictionary, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dicionario_koti_${new Date().toISOString().slice(0,19)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function importJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (typeof imported === 'object' && imported !== null) {
+                    let count = 0;
+                    for (let [key, val] of Object.entries(imported)) {
+                        if (typeof val === 'object' && val.pt) {
+                            dictionary[key] = { pt: val.pt, ex: val.ex || "" };
+                            count++;
+                        } else if (typeof val === 'string') {
+                            dictionary[key] = { pt: val, ex: "" };
+                            count++;
+                        }
+                    }
+                    saveToLocalStorage();
+                    refreshActiveTab();
+                    document.getElementById("formMessage").innerHTML = `<div class="alert-success">📥 Importação concluída! ${count} palavras adicionadas/atualizadas.</div>`;
+                    setTimeout(() => {
+                        if(document.getElementById("formMessage")) document.getElementById("formMessage").innerHTML = "";
+                    }, 3000);
+                } else throw new Error("Formato inválido");
+            } catch(err) {
+                alert("Arquivo JSON inválido.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function switchTab(index) {
+        const panels = ['tab0Panel', 'tab1Panel', 'tab2Panel', 'tab3Panel'];
+        panels.forEach((panel, i) => {
+            document.getElementById(panel).style.display = i === index ? 'block' : 'none';
+        });
+        document.querySelectorAll('.tab').forEach((tab, i) => {
+            if (i === index) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+        if (index === 0) renderNormalSearch();
+        if (index === 1) renderInverseSearch();
+        if (index === 3) renderAdminList(document.getElementById("adminSearch")?.value || "");
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Eventos e inicialização
+    document.getElementById("searchNormalInput").addEventListener("input", renderNormalSearch);
+    document.getElementById("searchInverseInput").addEventListener("input", renderInverseSearch);
+    document.getElementById("saveWordBtn").addEventListener("click", saveWordFromForm);
+    document.getElementById("clearFormBtn").addEventListener("click", clearForm);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportToJSON);
+    document.getElementById("importTriggerBtn").addEventListener("click", () => document.getElementById("importFileInput").click());
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+        if (e.target.files[0]) importJSON(e.target.files[0]);
+        e.target.value = '';
+    });
+    document.getElementById("clearFilterBtn").addEventListener("click", () => {
+        document.getElementById("adminSearch").value = "";
+        renderAdminList("");
+    });
+    document.getElementById("adminSearch").addEventListener("input", (e) => {
+        renderAdminList(e.target.value);
+    });
+
+    document.querySelectorAll('.tab').forEach((tab, idx) => {
+        tab.addEventListener('click', () => switchTab(idx));
+    });
+
+    // Inicialização final
+    updateStats();
+    switchTab(0);
+    // garantir que botões dinâmicos nas primeiras pesquisas funcionem
+    setTimeout(() => {
+        renderNormalSearch();
+        renderInverseSearch();
+    }, 50);
+</script>
+</body>
+</html>
